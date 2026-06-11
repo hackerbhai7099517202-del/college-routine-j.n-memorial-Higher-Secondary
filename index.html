@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.N Memorial H.S. School - Premium Routine Dashboard</title>
+    <!-- FontAwesome Icons for Premium Look -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0b0f19 0%, #111827 50%, #1e1b4b 100%);
+            --card-bg: rgba(17, 24, 39, 0.75);
+            --border-color: rgba(255, 255, 255, 0.07);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --primary: #38bdf8;
+            --primary-glow: rgba(56, 189, 248, 0.25);
+            --accent: #fbbf24;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        .main-wrapper {
+            width: 100%;
+            max-width: 680px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        /* Top Header Styling */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .school-badge {
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .school-name {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            background: linear-gradient(to right, #fff, #9ca3af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        .sub-title {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* Dynamic Widget - Quote */
+        .quote-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 13px;
+            font-style: italic;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        /* Main Glassmorphic Dashboard Card */
+        .dashboard-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(16px);
+            position: relative;
+        }
+
+        /* Time & Filter Section */
+        .time-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .date-info h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .date-info p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .header-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        /* Custom Selector Dropdown */
+        .day-select {
+            background: #1f2937;
+            color: white;
+            border: 1px solid var(--border-color);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .stats-badge {
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid rgba(56, 189, 248, 0.15);
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Insight Banner (Live/Next Info) */
+        .insight-banner {
+            background: rgba(251, 191, 36, 0.07);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 22px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fde047;
+        }
+
+        /* Timeline View */
+        .routine-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .period-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .period-card:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.03);
+            border-color: rgba(56, 189, 248, 0.25);
+            box-shadow: 0 10px 20px -10px rgba(0,0,0,0.5);
+        }
+
+        .period-left {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .period-time {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .period-subject {
+            font-size: 17px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.3px;
+        }
+
+        /* Dynamic Status Badges */
+        .live-badge {
+            background: var(--success);
+            color: white;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            animation: pulse 2s infinite;
+        }
+
+        .break-card { border-left: 4px solid var(--accent); background: rgba(251, 191, 36, 0.02); }
+        .class-card { border-left: 4px solid var(--primary); }
+
+        .live-active {
+            border-left: 4px solid var(--success) !important;
+            background: rgba(16, 185, 129, 0.08) !important;
+            border-color: rgba(16, 185, 129, 0.3) !important;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+        }
+
+        /* Download Action Button */
+        .download-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 12px;
+            border-radius: 14px;
+            margin-top: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .download-btn:hover {
+            color: white;
+            border-color: var(--primary);
+            background: rgba(56, 189, 248, 0.05);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .no-class-ui {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .no-class-ui i {
+            font-size: 48px;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        /* Footer & Official Developer Section */
+        .footer {
+            margin-top: 45px;
+            width: 100%;
+            max-width: 680px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 25px;
+        }
+
+        .dev-card {
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid var(--border-color);
+            padding: 16px 24px;
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 18px;
+            text-align: left;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
+            flex-wrap: wrap;
+        }
+
+        .dev-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .dev-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .dev-info h4 {
+            font-size: 15px;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .dev-info p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 1px;
+        }
+
+        .dev-links {
+            margin-top: 6px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .dev-links a {
+            color: var(--primary);
+            font-size: 13px;
+            text-decoration: none;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .dev-links a:hover { color: white; }
+
+        .copyright {
+            font-size: 12px;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-wrapper">
+    <!-- College Official Header -->
+    <div class="header">
+        <div class="school-badge">Academic Portal</div>
+        <div class="school-name">J.N Memorial Higher Secondary School</div>
+        <div class="sub-title"><i class="fa-solid fa-graduation-cap"></i> Class II (2nd Year) Daily Schedule</div>
+    </div>
+
+    <!-- Motivational Box -->
+    <div class="quote-box" id="quote-display">
+        "Focus on your goals, the routine is your roadmap. 🚀"
+    </div>
+
+    <!-- Main Routine Card -->
+    <div class="dashboard-card">
+        <div class="time-header">
+            <div class="date-info">
+                <h2 id="live-day">Today</h2>
+                <p id="live-date">Loading active schedule...</p>
+            </div>
+            <div class="header-controls">
+                <div class="stats-badge" id="class-counter">0 Classes</div>
+                <!-- Dropdown Day Filter -->
+                <select class="day-select" id="day-selector" onchange="changeViewDay(this.value)">
+                    <option value="Auto">🔄 Live (Today)</option>
+                    <option value="Monday">Monday</option>
+                    <option value="Tuesday">Tuesday</option>
+                    <option value="Wednesday">Wednesday</option>
+                    <option value="Thursday">Thursday</option>
+                    <option value="Friday">Friday</option>
+                    <option value="Saturday">Saturday</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Next/Ongoing Banner -->
+        <div class="insight-banner" id="insight-box" style="display: none;">
+            <i class="fa-solid fa-circle-nodes fa-spin"></i>
+            <span id="insight-text">Analyzing timeline...</span>
+        </div>
+        
+        <!-- Timeline Container -->
+        <div class="routine-timeline" id="routine-timeline"></div>
+
+        <!-- Print/Download Sheet -->
+        <button class="download-btn" onclick="window.print()">
+            <i class="fa-solid fa-print"></i> Print or Download Full Sheet
+        </button>
+    </div>
+</div>
+
+<!-- Footer & Biswajit Rabha's Custom Developer Details -->
+<div class="footer">
+    <div class="dev-card">
+        <div class="dev-avatar">
+            <!-- Loads developer.jpg. If missing, auto-generates custom initial avatar -->
+            <img src="developer.jpg" alt="Biswajit Rabha" onerror="this.src='https://ui-avatars.com/api/?name=Biswajit+Rabha&background=38bdf8&color=fff'">
+        </div>
+        <div class="dev-info">
+            <h4>Developed by Biswajit Rabha</h4>
+            <p>Lead Student Developer & Web Designer</p>
+            <div class="dev-links">
+                <a href="https://instagram.com/rabha_bisswajit" target="_blank"><i class="fa-brands fa-instagram"></i> rabha_bisswajit</a>
+                <a href="https://instagram.com/biswajit_jur" target="_blank"><i class="fa-brands fa-instagram"></i> biswajit_jur</a>
+                <a href="https://wa.me/916002162870" target="_blank" style="color: #22c55e;"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+            </div>
+        </div>
+    </div>
+    <div class="copyright">
+        &copy; 2026 J.N Memorial H.S. School. All Rights Reserved.
+    </div>
+</div>
+
+<script>
+    // Full Routine Dataset
+    const fullRoutine = {
+        "Monday": [
+            { start: "09:15", end: "10:00", subject: "MASS", type: "class" },
+            { start: "10:00", end: "10:45", subject: "POSC", type: "class" },
+            { start: "10:45", end: "10:55", subject: "Short Break", type: "break" },
+            { start: "10:55", end: "11:40", subject: "ENGL", type: "class" },
+            { start: "11:40", end: "12:35", subject: "ECON / HIST", type: "class" },
+            { start: "12:35", end: "13:00", subject: "Lunch Break", type: "break" },
+            { start: "13:00", end: "13:45", subject: "EDUC", type: "class" },
+            { start: "13:45", end: "14:30", subject: "ADAS", type: "class" }
+        ],
+        "Tuesday": [
+            { start: "09:15", end: "10:00", subject: "POSC", type: "class" },
+            { start: "10:00", end: "10:45", subject: "ENGL", type: "class" },
+            { start: "10:45", end: "10:55", subject: "Short Break", type: "break" },
+            { start: "10:55", end: "11:40", subject: "RT / IT / ADAS", type: "class" },
+            { start: "11:40", end: "12:35", subject: "ECON / HIST", type: "class" },
+            { start: "12:35", end: "13:00", subject: "Lunch Break", type: "break" },
+            { start: "13:00", end: "13:45", subject: "EDUC", type: "class" },
+            { start: "13:45", end: "14:30", subject: "MASS", type: "class" }
+        ],
+        "Wednesday": [
+            { start: "09:15", end: "10:00", subject: "ENGL", type: "class" },
+            { start: "10:00", end: "10:45", subject: "MASS", type: "class" },
+            { start: "10:45", end: "10:55", subject: "Short Break", type: "break" },
+            { start: "10:55", end: "11:40", subject: "ECON / HIST", type: "class" },
+            { start: "11:40", end: "12:35", subject: "POSC", type: "class" },
+            { start: "12:35", end: "13:00", subject: "Lunch Break", type: "break" },
+            { start: "13:00", end: "13:45", subject: "EDUC", type: "class" },
+            { start: "13:45", end: "14:30", subject: "ADAS", type: "class" }
+        ],
+        "Thursday": [
+            { start: "09:15", end: "10:00", subject: "ECON / HIST", type: "class" },
+            { start: "10:00", end: "10:45", subject: "POSC", type: "class" },
+            { start: "10:45", end: "10:55", subject: "Short Break", type: "break" },
+            { start: "10:55", end: "11:40", subject: "RT / IT / ADAS", type: "class" },
+            { start: "11:40", end: "12:35", subject: "MASS", type: "class" },
+            { start: "12:35", end: "13:00", subject: "Lunch Break", type: "break" },
+            { start: "13:00", end: "13:45", subject: "EDUC", type: "class" },
+            { start: "13:45", end: "14:30", subject: "ENGL", type: "class" }
+        ],
+        "Friday": [
+            { start: "09:15", end: "10:00", subject: "ENGL", type: "class" },
+            { start: "10:00", end: "10:45", subject: "MASS", type: "class" },
+            { start: "10:45", end: "10:55", subject: "Short Break", type: "break" },
+            { start: "10:55", end: "11:40", subject: "POSC", type: "class" },
+            { start: "11:40", end: "12:35", subject: "ECON / HIST", type: "class" },
+            { start: "12:35", end: "13:00", subject: "Lunch Break", type: "break" },
+            { start: "13:00", end: "13:45", subject: "EDUC", type: "class" },
+            { start: "13:45", end: "14:30", subject: "HIST", type: "class" },
+            { start: "14:30", end: "15:15", subject: "RT / IT", type: "class" }
+        ],
+        "Saturday": [
+            { start: "09:15", end: "10:00", subject: "POSC", type: "class" },
+            { start: "10:00", end: "10:45", subject: "ENGL", type: "class" },
+            { start: "10:45", end: "10:55", subject: "Short Break", type: "break" },
+            { start: "10:55", end: "11:40", subject: "RT / IT / ADAS", type: "class" },
+            { start: "11:40", end: "12:35", subject: "MASS", type: "class" },
+            { start: "12:35", end: "13:00", subject: "Lunch Break", type: "break" },
+            { start: "13:00", end: "13:45", subject: "EDUC", type: "class" },
+            { start: "13:45", end: "14:30", subject: "HIST", type: "class" }
+        ]
+    };
+
+    const quotes = [
+        "Consistency beats talent every single day. Keep growing, Biswajit! 🚀",
+        "Focus on your goals, the routine is your roadmap. 🎓",
+        "Make today count! Every class brings you closer to success. ✨",
+        "Your future depends on what you do today. Start strong!"
+    ];
+
+    let userSelectedDay = "Auto";
+
+    function formatTo12Hour(timeStr) {
+        let [hrs, mins] = timeStr.split(':').map(Number);
+        let ampm = hrs >= 12 ? 'PM' : 'AM';
+        hrs = hrs % 12 || 12;
+        return `${hrs}:${mins < 10 ? '0'+mins : mins} ${ampm}`;
+    }
+
+    function changeViewDay(val) {
+        userSelectedDay = val;
+        buildDashboard();
+    }
+
+    function buildDashboard() {
+        const now = new Date();
+        const actualDayName = now.toLocaleDateString('en-US', { weekday: 'long' });
+        const dayToDisplay = userSelectedDay === "Auto" ? actualDayName : userSelectedDay;
+        const formattedDate = now.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        
+        document.getElementById('live-day').innerText = dayToDisplay + (userSelectedDay !== "Auto" ? " (Preview)" : "");
+        document.getElementById('live-date').innerText = formattedDate;
+
+        if(!window.quoteLoaded) {
+            document.getElementById('quote-display').innerText = `✨ ${quotes[Math.floor(Math.random() * quotes.length)]}`;
+            window.quoteLoaded = true;
+        }
+
+        const timelineContainer = document.getElementById('routine-timeline');
+        const counterBadge = document.getElementById('class-counter');
+        const insightBox = document.getElementById('insight-box');
+        const insightText = document.getElementById('insight-text');
+
+        if (dayToDisplay === "Sunday" || !fullRoutine[dayToDisplay]) {
+            counterBadge.innerText = "Holiday";
+            timelineContainer.innerHTML = `
+                <div class="no-class-ui">
+                    <i class="fa-solid fa-umbrella-beach"></i>
+                    <h3>No Classes Today!</h3>
+                    <p style="color: var(--text-muted); margin-top: 8px; font-size: 14px;">Sunday Mode Active. Have a relaxing day!</p>
+       
